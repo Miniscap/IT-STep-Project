@@ -20,16 +20,17 @@ header {
     z-index: 100;
     background-color: #C6C6C6;
 
-    header nav .fa-bars {
-        display: none;
-    }
-
     nav {
         display: flex;
         align-items: self-start;
+        align-items: center;
         gap: 32px;
         height: 190px;
         padding: 60px 48px;
+
+        .fa-bars {
+        display: none;
+    }
 
         >a:first-child {
             margin-right: auto;

@@ -110,9 +110,6 @@ header {
       animation: linkIn 0.4s ease-out both;
     }
 }
-  &.show {
-    display: flex;
-  }
 
   .fa-xmark {
     position: absolute;
@@ -123,7 +120,7 @@ header {
     cursor: pointer;
   }
 
-  ul {
+ ul {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -135,6 +132,10 @@ header {
       color: #111111;
       text-decoration: none;
       text-underline-offset: 4px;
+
+      &.active {
+        text-decoration: underline;
+      }
     }
   }
 

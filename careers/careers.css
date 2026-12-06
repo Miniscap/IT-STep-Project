@@ -504,6 +504,25 @@ footer {
         gap: 16px;
     }
 
+        ul {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        list-style: none;
+
+        a {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111111;
+            text-decoration: none;
+            text-underline-offset: 4px;
+
+            &.active {
+                text-decoration: underline;
+            }
+        }
+    }
+
     header nav>a:first-child {
         position: relative;
         z-index: 2;
