@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
-  --font-display: "Archivo", sans-serif;
-  --font-mono: "JetBrains Mono"
+    --font-display: "Archivo", sans-serif;
+    --font-mono: "JetBrains Mono"
 }
 
 * {
@@ -19,6 +19,10 @@ header {
     top: 0;
     z-index: 100;
     background-color: #C6C6C6;
+
+    header nav .fa-bars {
+        display: none;
+    }
 
     nav {
         display: flex;
@@ -69,11 +73,87 @@ header {
     }
 }
 
+
+/* ------------------ mobile-nav ----------------------*/
+
+@keyframes menuOpen {
+  0%   { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes linkIn {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 96px 32px 40px;
+  gap: 24px;
+  background-color: #c5c5c7;
+
+  &.show {
+    display: flex;
+    animation: menuOpen 0.4s ease-out both;
+
+    li {
+      animation: linkIn 0.4s ease-out both;
+    }
+}
+
+    .fa-xmark {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        font-size: 28px;
+        color: #111111;
+        cursor: pointer;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        list-style: none;
+
+        a {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111111;
+            text-decoration: none;
+            text-underline-offset: 4px;
+        }
+    }
+
+    .forge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 320px;
+        height: 52px;
+        margin-top: 28px;
+        background-color: #0d0d0d;
+        color: white;
+        font-family: "Archivo", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+}
+
 /* ---------------------------------------- navigatory -------------------------------------------------- */
 
 /* ---------------------------------------- stex grumenq eli ----------------------------------------- */
 .container {
-    background-color: #C6C6C6;   
+    background-color: #C6C6C6;
 }
 
 .text {
@@ -83,6 +163,7 @@ header {
         font-size: 75px;
         font-family: "JetBrains Mono", monospace;
     }
+
     span {
         font-size: 25px;
         font-weight: 600;
@@ -185,5 +266,133 @@ footer {
         grid-column: 2;
         justify-self: end;
         font-size: 16px;
+    }
+}
+
+
+/*------------ break point --------------------------*/
+
+
+
+
+
+/* ---------- header ---------- */
+@media (max-width: 900px) {
+    header nav {
+        height: 64px;
+        padding: 0 20px;
+        align-items: center;
+        gap: 16px;
+    }
+
+    header nav>a:first-child {
+        position: relative;
+        z-index: 2;
+        font-size: 18px;
+    }
+
+    header nav .fa-bars {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+        color: #111111;
+        cursor: pointer;
+    }
+
+    header nav ul,
+    header nav .forge {
+        display: none;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    body.menu-open header nav ul {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        padding: 64px 20px 140px;
+        background: #C6C6C6;
+    }
+
+    header nav ul a {
+        font-size: 32px;
+    }
+
+    /* ---------- text ---------- */
+
+    .text {
+        padding: 24px 20px 48px;
+    }
+
+    .text h1 {
+        font-size: clamp(28px, 9vw, 75px);
+        overflow-wrap: break-word;
+    }
+
+    .text span {
+        font-size: 18px;
+        padding-bottom: 32px;
+    }
+
+    .text p {
+        gap: 10px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* ---------- footer ---------- */
+
+    footer {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 20px 32px;
+    }
+
+    footer .contacts,
+    footer .socials {
+        grid-column: 1;
+        justify-self: start;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    footer .contacts li {
+        display: flex;
+    }
+
+    footer .contacts span {
+        flex: none;
+        width: 88px;
+    }
+
+    footer .brand-wordmark {
+        grid-column: 1;
+        margin-top: 20px;
+        font-size: 9.2vw;
+        white-space: nowrap;
+    }
+
+    footer .legal {
+        grid-column: 1;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 13px;
+    }
+
+    footer .copy {
+        grid-column: 1;
+        justify-self: start;
+        font-size: 13px;
     }
 }

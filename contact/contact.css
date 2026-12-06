@@ -78,20 +78,35 @@ header {
 
 /* --------------- mobile nav --------------------------------------------------- */
 
-.mobile-menu {
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 96px 32px 40px;
-    gap: 24px;
-    background-color: #c5c5c7;
+@keyframes menuOpen {
+  0%   { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
 
-    &.show {
-        display: flex;
+@keyframes linkIn {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 96px 32px 40px;
+  gap: 24px;
+  background-color: #c5c5c7;
+
+  &.show {
+    display: flex;
+    animation: menuOpen 0.4s ease-out both;
+
+    li {
+      animation: linkIn 0.4s ease-out both;
     }
+}
 
     .fa-xmark {
         position: absolute;
@@ -380,5 +395,194 @@ footer {
         grid-column: 2;
         justify-self: end;
         font-size: 16px;
+    }
+}
+
+
+
+
+/*---------------- break point -------------------*/
+
+
+/* ---------- header ---------- */
+
+
+/* ---------- header ---------- */
+@media (max-width: 900px) {
+    header nav {
+        height: 64px;
+        padding: 0 20px;
+        align-items: center;
+        gap: 16px;
+    }
+
+    header nav>a:first-child {
+        position: relative;
+        z-index: 2;
+        font-size: 18px;
+    }
+
+    header nav .fa-bars {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+        color: #111111;
+        cursor: pointer;
+    }
+
+    header nav ul,
+    header nav .forge {
+        display: none;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    body.menu-open header nav ul {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        padding: 64px 20px 140px;
+        background: #C6C6C6;
+    }
+
+    header nav ul a {
+        font-size: 32px;
+    }
+
+    /* ---------- hero ---------- */
+
+    .hero {
+        height: auto;
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+        padding: 32px 20px 56px;
+    }
+
+    .eli {
+        grid-column: 1;
+        grid-row: auto;
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+    }
+
+    .eli h1 {
+        grid-column: 1;
+        font-size: 13vw;
+        overflow-wrap: break-word;
+    }
+
+    .eli p {
+        grid-column: 1;
+        font-size: 15px;
+    }
+
+    .hero article {
+        grid-row: auto;
+        gap: 16px;
+    }
+
+    .hero .is {
+        font-size: 26px;
+    }
+
+    /* ---------- dragon + form ---------- */
+
+    .dragon-side {
+        height: auto;
+        min-height: 480px;
+        padding: 48px 16px;
+        background-attachment: scroll;
+    }
+
+    .form-bg {
+        padding: 48px 16px;
+    }
+
+    form {
+        width: 100%;
+        max-width: 850px;
+        height: auto;
+        gap: 24px;
+        padding: 28px 20px;
+    }
+
+    form h3 {
+        font-size: 18px;
+    }
+
+    .form-input {
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    .field input {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .form-input textarea {
+        height: 140px;
+        font-size: 16px;
+    }
+
+    .form-input button {
+        height: 48px;
+        margin-top: 12px;
+    }
+
+    /* ---------- footer ---------- */
+
+    footer {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 20px 32px;
+    }
+
+    footer .contacts,
+    footer .socials {
+        grid-column: 1;
+        justify-self: start;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    footer .contacts li {
+        display: flex;
+    }
+
+    footer .contacts span {
+        flex: none;
+        width: 88px;
+    }
+
+    footer .brand-wordmark {
+        grid-column: 1;
+        margin-top: 20px;
+        font-size: 9.2vw;
+        white-space: nowrap;
+    }
+
+    footer .legal {
+        grid-column: 1;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 13px;
+    }
+
+    footer .copy {
+        grid-column: 1;
+        justify-self: start;
+        font-size: 13px;
     }
 }
