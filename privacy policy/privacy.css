@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --font-display: "Archivo", sans-serif;
+  --font-mono: "JetBrains Mono"
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "JetBrains Mono", monospace;
+}
+
+header {
+    top: 0;
+    z-index: 100;
+    background-color: #C6C6C6;
+
+    nav {
+        display: flex;
+        align-items: self-start;
+        gap: 32px;
+        height: 190px;
+        padding: 60px 48px;
+
+        >a:first-child {
+            margin-right: auto;
+            font-family: "Archivo", sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #111111;
+        }
+
+        ul {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+
+            a {
+                font-size: 18px;
+                color: #111111;
+                text-decoration: none;
+                text-underline-offset: 4px;
+
+                &.active,
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .forge {
+            padding: 14px 24px;
+            background: #0d0d0d;
+            color: white;
+            font-family: "Archivo", sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+    }
+}
+
+/* ---------------------------------------- navigatory -------------------------------------------------- */
+
+/* ---------------------------------------- stex grumenq eli ----------------------------------------- */
+.container {
+    background-color: #C6C6C6;   
+}
+
+.text {
+    padding: 30px 50px;
+
+    h1 {
+        font-size: 75px;
+        font-family: "JetBrains Mono", monospace;
+    }
+    span {
+        font-size: 25px;
+        font-weight: 600;
+        padding-bottom: 60px;
+    }
+
+    p {
+        display: flex;
+        gap: 15px;
+    }
+}
+
+
+
+
+
+
+/* -------------------------------- nijni eli -------------------------------------------------------- */
+footer {
+    width: 100%;
+    padding: 60px 72px 40px;
+    background-color: #111111;
+    color: #f4f7fa;
+    font-family: "JetBrains Mono", monospace;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px 24px;
+    align-items: start;
+
+    ul {
+        list-style: none;
+    }
+
+    a {
+        color: inherit;
+        text-underline-offset: 4px;
+
+        &:hover {
+            color: #ec8629;
+        }
+    }
+
+    .contacts,
+    .socials {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 20px;
+
+        span {
+            color: #ec8629;
+        }
+    }
+
+    .contacts {
+        grid-column: 1;
+
+        span {
+            display: inline-block;
+            width: 115px;
+        }
+    }
+
+    .socials {
+        grid-column: 2;
+        justify-self: end;
+
+        span {
+            margin-right: 12px;
+        }
+
+        a {
+            text-decoration: underline;
+        }
+    }
+
+    .brand-wordmark {
+        grid-column: 1 / -1;
+        margin-top: 64px;
+        font-family: "Archivo", sans-serif;
+        font-size: 8.5vw;
+        font-weight: 800;
+        line-height: 0.85;
+        text-transform: uppercase;
+        color: white;
+    }
+
+    .legal {
+        grid-column: 1;
+        display: flex;
+        gap: 24px;
+        font-size: 16px;
+
+        a {
+            text-decoration: underline;
+        }
+    }
+
+    .copy {
+        grid-column: 2;
+        justify-self: end;
+        font-size: 16px;
+    }
+}

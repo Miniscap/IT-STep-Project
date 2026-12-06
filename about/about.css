@@ -1,0 +1,679 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --font-display: "Archivo", sans-serif;
+  --font-mono: "JetBrains Mono"
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Jetbrains Mono", monospace;
+}
+
+.tag {
+    margin: 0;
+    font-size: 18px;
+    color: #ec8629;
+    text-align: left;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #C6C6C6;
+
+    nav {
+        display: flex;
+        align-items: self-start;
+        align-items: center;
+        gap: 32px;
+        height: 190px;
+        padding: 60px 48px;
+
+        >a:first-child {
+            margin-right: auto;
+            font-family: "Archivo", sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #111111;
+        }
+
+        .fa-bars {
+            display: none;
+        }
+
+        ul {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+
+            a {
+                font-size: 18px;
+                color: #111111;
+                text-decoration: none;
+                text-underline-offset: 4px;
+
+                &.active,
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .forge {
+            padding: 14px 24px;
+            background: #0d0d0d;
+            color: white;
+            font-family: "Archivo", sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+    }
+
+}
+
+/* --------------- mobile nav --------------------------------------------------- */
+
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 96px 32px 40px;
+    gap: 24px;
+    background-color: #c5c5c7;
+
+    &.show {
+        display: flex;
+    }
+
+    .fa-xmark {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        font-size: 28px;
+        color: #111111;
+        cursor: pointer;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        list-style: none;
+
+        a {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111111;
+            text-decoration: none;
+            text-underline-offset: 4px;
+        }
+    }
+
+    .forge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 320px;
+        height: 52px;
+        margin-top: 28px;
+        background-color: #0d0d0d;
+        color: white;
+        font-family: "Archivo", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+}
+
+
+
+/*------  section  ------------------------------------------------------*/
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    box-sizing: border-box;
+    height: 420px;
+    padding: 48px;
+    background-color: #C6C6C6;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: "Archivo", sans-serif;
+    font-size: 135px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #111111;
+    text-transform: uppercase;
+}
+
+.hero p {
+    margin: 0;
+    max-width: 390px;
+    font-family: "Space Mono", monospace;
+    font-size: 22px;
+    line-height: 1.45;
+    color: #353536;
+    text-align: justify;
+    text-align-last: left;
+    margin-right: 44px;
+}
+
+
+/* ------ next section ------------------------------------------------------------------------------ */
+
+.trio {
+    background-image: url(../assets/tuchi.avif);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    display: grid;
+    grid-template-columns: repeat(3, 320px);
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
+    padding: 96px 48px;
+    box-sizing: border-box;
+    min-height: 1200px;
+}
+
+/* =====================================================================
+   ABOUT PAGE: "THE FOUNDING TRIO" (h1 + three cards)
+   Your background photo stays in your own .trio rule, do not remove it.
+   Everything is in vw (1vw = 1% of window width), so the block scales
+   with the window exactly like the template.
+   ===================================================================== */
+
+.trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* three equal cards */
+    column-gap: 1.52vw;
+    padding: 5.5vw 8.08vw 6vw;
+    /* top, left/right, bottom */
+}
+
+/* ---------- h1 ---------- */
+.trio h1 {
+    grid-column: 1 / -1;
+    /* stretch over all three columns */
+    margin: 0 0 5.3vw;
+    font-family: var(--font-display);
+    font-size: 4.35vw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* ---------- card ---------- */
+.trio .card {
+    box-sizing: border-box;
+    padding: 2.05vw;
+    background: #f4f7fa;
+    color: #111;
+}
+
+/* your <br> spacers between the elements are replaced by margins below,
+   and the <br> inside the text are not needed: the text wraps and justifies itself */
+.trio .card br {
+    display: none;
+}
+
+.trio .img {
+    display: block;
+    width: 9.45vw;
+    aspect-ratio: 1;
+    /* square */
+    object-fit: cover;
+    /* crops the photo, never squashes it */
+}
+
+.trio .tittle {
+    margin: 6vw 0 0;
+    /* gap between photo and name */
+    font-family: var(--font-display);
+    font-size: 2.52vw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+}
+
+.trio .card .tag {
+    margin: 0.5vw 0 0;
+    font-family: var(--font-mono);
+    font-size: 1.13vw;
+    line-height: 1.35;
+    color: #a8430f;
+    /* darker orange on the light card */
+    text-align: left;
+}
+
+.trio .text {
+    margin: 1.95vw 0 0;
+    font-family: var(--font-mono);
+    font-size: 1.13vw;
+    line-height: 1.35;
+    text-align: justify;
+}
+
+
+/* --------- next section ---------------------------------------------------*/
+
+.pillars {
+    padding: 7vw 3.5vw 8vw;
+    /* top, left/right, bottom */
+    background: #101010;
+    color: #f4f7fa;
+}
+
+.pillars .title {
+    margin: 0 0 6vw;
+    /* space between heading and first line */
+    font-family: var(--font-display);
+    font-size: 4.7vw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.pillar {
+    display: grid;
+    grid-template-columns: 8.4vw 1fr auto;
+    /* number, title (takes the rest), text (as wide as its content) */
+    align-items: start;
+    /* everything starts at the top of the row */
+    min-height: 15.7vw;
+    /* all rows have the same minimal height */
+    padding: 3.8vw 0.43vw 0;
+    border-top: 1px solid #2a2a2a;
+    /* thin divider line */
+}
+
+.pillar:last-child {
+    border-bottom: 1px solid #2a2a2a;
+    /* closing line under the last row */
+}
+
+.pillar .tag {
+    font-family: var(--font-mono);
+    font-size: 1.17vw;
+    line-height: 1.1;
+    text-align: left;
+    color: #ec8629;
+}
+
+.pillar-name {
+    max-width: 11em;
+    /* narrow enough that long titles break into two lines */
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2.72vw;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+
+.pillar-text {
+    width: 22.5em;
+    /* monospace letter = 0.6em, so about 37 letters per line */
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.24vw;
+    font-weight: 500;
+    line-height: 1.36;
+}
+
+/*-------------- next section --------------------------------------------------------*/
+
+.careers-side {
+    --d: 32.3vw;
+    --line: #adadad;
+    --cy: 15.4vw;
+    position: relative;
+    overflow: hidden;
+}
+
+.careers-side .circle {
+    position: absolute;
+    top: var(--cy);
+    box-sizing: border-box;
+    width: var(--d);
+    height: var(--d);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.careers-side .circle--1 {
+    left: calc(50% - var(--d) * 1.5);
+}
+
+.careers-side .circle--2 {
+    left: calc(50% - var(--d) / 2);
+}
+
+.careers-side .circle--3 {
+    left: calc(50% + var(--d) / 2);
+}
+
+.careers-side .line {
+    position: absolute;
+}
+
+.legend .line--v {
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--line);
+}
+
+.careers-side .line--v1 {
+    left: calc(50% - var(--d) / 2);
+}
+
+.careers-side .line--v2 {
+    left: calc(50% + var(--d) / 2);
+}
+
+.careers-side .line--h {
+    top: calc(var(--cy) + var(--d) / 2);
+    left: calc(50% - var(--d) * 1.25);
+    right: calc(50% - var(--d) * 1.25);
+    border-top: 1px dashed var(--line);
+}
+
+.careers-side> :not(.circle):not(.line) {
+    position: relative;
+}
+
+.careers-side> :not(.circle):not(.line) {
+    position: relative;
+}
+
+
+
+.careers-side {
+    height: 1350px;
+    background-color: #C6C6C6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    img {
+        width: 500px;
+    }
+
+    h2 {
+        font-size: 89px;
+        text-align: center;
+    }
+
+    p {
+        font-size: 28px;
+        color: #353536;
+        display: flex;
+        gap: 20px;
+    }
+
+    .tag {
+        margin: 0;
+        font-size: 25px;
+        color: #ec8629;
+        text-align: left;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 64px;
+        padding: 0 140px;
+        /* вместо width: ширина = текст + 60px с каждой стороны */
+        margin-top: 56px;
+        white-space: nowrap;
+        /* запрещает перенос слов внутри кнопки */
+        background: #ff9640;
+        color: #111;
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+/* --------------------------  footer eli  -------------------------------- */
+
+footer {
+    width: 100%;
+    padding: 60px 72px 40px;
+    background-color: #111111;
+    color: #f4f7fa;
+    font-family: "JetBrains Mono", monospace;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px 24px;
+    align-items: start;
+
+    ul {
+        list-style: none;
+    }
+
+    a {
+        color: inherit;
+        text-underline-offset: 4px;
+
+        &:hover {
+            color: #ec8629;
+        }
+    }
+
+    .contacts,
+    .socials {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 20px;
+
+        span {
+            color: #ec8629;
+        }
+    }
+
+    .contacts {
+        grid-column: 1;
+
+        span {
+            display: inline-block;
+            width: 115px;
+        }
+    }
+
+    .socials {
+        grid-column: 2;
+        justify-self: end;
+
+        span {
+            margin-right: 12px;
+        }
+
+        a {
+            text-decoration: underline;
+        }
+    }
+
+    .brand-wordmark {
+        grid-column: 1 / -1;
+        margin-top: 64px;
+        font-family: "Archivo", sans-serif;
+        font-size: 8.5vw;
+        font-weight: 800;
+        line-height: 0.85;
+        text-transform: uppercase;
+        color: white;
+    }
+
+    .legal {
+        grid-column: 1;
+        display: flex;
+        gap: 24px;
+        font-size: 16px;
+
+        a {
+            text-decoration: underline;
+        }
+    }
+
+    .copy {
+        grid-column: 2;
+        justify-self: end;
+        font-size: 16px;
+    }
+}
+
+
+
+/* --------------- breakpoint ------------------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  header nav {
+    height: 64px;
+    padding: 0 20px;
+    align-items: center;
+    gap: 16px;
+  }
+
+  header nav > a:first-child {
+    position: relative;
+    z-index: 2;              /* logo stays above the open menu */
+    font-size: 18px;
+  }
+  
+  header nav .fa-bars {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    color: #111111;
+    cursor: pointer;
+  }
+
+  /* menu closed: links and orange button are hidden */
+  header nav ul,
+  header nav .forge {
+    display: none;
+  }
+
+  /* menu open: JS adds the class "menu-open" to <body> */
+  body.menu-open {
+    overflow: hidden;        /* page behind the menu does not scroll */
+  }
+
+  body.menu-open header nav ul {
+    position: fixed;
+    inset: 0;                /* full screen */
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    padding: 64px 20px 140px;
+    background: #C6C6C6;
+  }
+
+  header nav ul a {
+    font-size: 32px;
+  }
+}
+  /* ---------- sections breakpointner --------------------------------------- */
+
+
+
+
+  /* --------------- footer --------------------------------------------------------------------------------- */
+  footer {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 20px 32px;
+  }
+
+  footer .contacts,
+  footer .socials {
+    grid-column: 1;
+    justify-self: start;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  footer .contacts li {
+    display: flex;           /* long address wraps under its own column */
+  }
+
+  footer .contacts span {
+    flex: none;
+    width: 88px;
+  }
+
+  footer .brand-wordmark {
+    grid-column: 1;
+    margin-top: 20px;
+    font-size: 9.2vw;
+    white-space: nowrap;
+  }
+
+  footer .legal {
+    grid-column: 1;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13px;
+  }
+
+  footer .copy {
+    grid-column: 1;
+    justify-self: start;
+    font-size: 13px;
+  }
