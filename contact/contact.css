@@ -106,6 +106,25 @@ header {
       animation: linkIn 0.4s ease-out both;
     }
 }
+ ul {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        list-style: none;
+
+        a {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111111;
+            text-decoration: none;
+            text-underline-offset: 4px;
+
+            &.active {
+                text-decoration: underline;
+            }
+        }
+    }
+
 
     .fa-xmark {
         position: absolute;
@@ -414,24 +433,6 @@ footer {
         align-items: center;
         gap: 16px;
   }
-    
-      ul {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        list-style: none;
-
-        a {
-            font-size: 22px;
-            font-weight: 700;
-            color: #111111;
-            text-decoration: none;
-            text-underline-offset: 4px;
-
-            &.active {
-                text-decoration: underline;
-            }
-        }
     }
 
     header nav>a:first-child {
@@ -559,7 +560,7 @@ footer {
         margin-top: 12px;
     }
 
-    /* ---------- footer ---------- */
+        /* ---------- footer ---------- */
 
     footer {
         grid-template-columns: 1fr;
@@ -603,4 +604,3 @@ footer {
         justify-self: start;
         font-size: 13px;
     }
-}
