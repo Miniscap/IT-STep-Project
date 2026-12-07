@@ -433,7 +433,7 @@ footer {
         align-items: center;
         gap: 16px;
   }
-    }
+    
 
     header nav>a:first-child {
         position: relative;
@@ -604,3 +604,4 @@ footer {
         justify-self: start;
         font-size: 13px;
     }
+}
